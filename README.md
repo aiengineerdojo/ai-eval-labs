@@ -1,5 +1,8 @@
 # AI Evaluation Engineer — Free Labs
 
+[![labs](https://github.com/aiengineerdojo/ai-eval-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/aiengineerdojo/ai-eval-labs/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-2f6f6b.svg)](LICENSE)
+
 Runnable labs for learning **how to evaluate LLM systems** — the discipline behind shipping models you can actually trust. No fluff, no slides: each lab is a small program you run, watch produce real numbers, and learn one hard truth from.
 
 Every lab runs **free, offline, with no API key**. The one lab that uses a model ships a built-in mock so it runs at **$0** by default; flip a single flag to use a real model if you have a key.

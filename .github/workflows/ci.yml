@@ -1,0 +1,28 @@
+name: labs
+
+# Proves every lab runs, on every push — no API key, no external services.
+# Labs 01-04 are pure standard library; lab 05 runs on its built-in mock.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  run-labs:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run every lab (must exit 0)
+        run: |
+          for lab in labs/*.py; do
+            echo "=== $lab ==="
+            python "$lab"
+          done
