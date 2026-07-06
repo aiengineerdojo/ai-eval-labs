@@ -1,0 +1,5 @@
+# Labs 01-04 need nothing but the Python standard library.
+# These two are ONLY needed if you set USE_REAL_API = True in lab 05 to grade
+# with a real model. By default every lab runs at $0 with no key.
+anthropic>=0.40
+pydantic>=2
