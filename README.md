@@ -1,13 +1,13 @@
-# AI Evaluation Engineer — Free Labs
+# AI Engineer Dojo — Free Labs
 
 [![labs](https://github.com/aiengineerdojo/ai-eval-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/aiengineerdojo/ai-eval-labs/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-2f6f6b.svg)](LICENSE)
 
-Runnable labs for learning **how to evaluate LLM systems** — the discipline behind shipping models you can actually trust. No fluff, no slides: each lab is a small program you run, watch produce real numbers, and learn one hard truth from.
+Runnable labs for the **new AI-engineering roles** — Evaluation, Search / RAG, and Agents. No fluff, no slides: each lab is a small program you run, watch produce real numbers, and learn one hard truth from.
 
-Every lab runs **free, offline, with no API key**. The one lab that uses a model ships a built-in mock so it runs at **$0** by default; flip a single flag to use a real model if you have a key.
+Every lab runs **free, offline, with no API key**. The one lab that can use a model ships a built-in mock so it runs at **$0** by default; flip a single flag to use a real model if you have a key.
 
-Written for engineers who already know how to code and want the *delta* — what's genuinely new about testing systems that never give the same answer twice.
+Written for engineers who already know how to code and want the *delta* — what's genuinely new about building on systems that never give the same answer twice.
 
 ---
 
@@ -19,7 +19,7 @@ cd ai-eval-labs
 python labs/01_confidence_intervals.py
 ```
 
-That's it. Labs 01–04 are pure standard library. Lab 05 runs on a mock by default; to use a real model instead:
+That's it. Every lab here is pure standard library except lab 05, which runs on a mock by default. To use a real model in lab 05:
 
 ```bash
 pip install -r requirements.txt        # anthropic + pydantic
@@ -31,6 +31,8 @@ export ANTHROPIC_API_KEY=...            # optional — only for lab 05's real pa
 
 ## The labs
 
+### Evaluation
+
 | Lab | What you'll learn | Time |
 |-----|-------------------|------|
 | [`01_confidence_intervals.py`](labs/01_confidence_intervals.py) | Why "we tried a few examples, looked great" is not an evaluation — watch a confidence interval swallow a "win" | ~10 min |
@@ -39,30 +41,42 @@ export ANTHROPIC_API_KEY=...            # optional — only for lab 05's real pa
 | [`04_precision_recall_f1.py`](labs/04_precision_recall_f1.py) | Precision vs. recall for a safety filter — and why *which one you optimize* is set by the cost of each error, not the math | ~15 min |
 | [`05_llm_judge_position_bias.py`](labs/05_llm_judge_position_bias.py) | Build an LLM-as-judge and measure its **own** position bias by swapping answer order | ~20 min |
 
-Run them in order — they build on each other — or jump to whichever failure you're fighting today.
+### Search / RAG
+
+| Lab | What you'll learn | Time |
+|-----|-------------------|------|
+| [`rag_01_retrieval_recall.py`](labs/rag_01_retrieval_recall.py) | Measure recall@k and see semantic search's **exact-identifier blind spot** — then watch hybrid (dense + lexical) beat either alone | ~15 min |
+
+### Agents
+
+| Lab | What you'll learn | Time |
+|-----|-------------------|------|
+| [`agent_01_loop_and_stopping.py`](labs/agent_01_loop_and_stopping.py) | Why an agent needs a **stopping rule** and **no-progress detection** — measured as completion rate and average steps over a task suite | ~15 min |
+
+Run them in order within a role, or jump to whichever failure you're fighting today.
 
 ---
 
 ## What these teach (that a blog post won't)
 
-- **Evaluation is measurement, not vibes.** A number without a sample size and a slice is not an answer.
-- **The dataset, not the metric, is where credibility is won or lost.**
+- **Quality is measurement, not vibes.** A number without a sample size and a slice is not an answer.
+- **The dataset — and the corpus — is where credibility is won or lost.**
 - **An LLM judge is an opinion wearing a number** until you validate it — and you'll build the validation yourself.
-- **Real numbers, felt not read**: an 18% position-bias rate, a 0.60 recall that sinks a safety gate, a 0.72 average hiding a 0.44 slice.
+- **Retrieval and reliability are the real work.** Dense search is blind to exact identifiers; an agent with no stopping rule never finishes. You'll see both, in numbers.
 
 ---
 
-## This is the free lab pack from the full course
+## These are the free lab packs from the full courses
 
-These five labs are a taste. The complete **AI Evaluation Engineer** course is 12 chapters — each with a deep worked read, a lab like these, a worked solution, and a reasoning quiz — covering datasets, metrics, LLM-as-judge, RAG evaluation, agent evaluation, red-teaming, production monitoring, and interview prep.
+These labs are a taste. Each **AI Engineer Dojo** course is ~12 chapters — every one a deep worked read, a real case study with numbers, a lab like these, a worked solution, and a reasoning quiz.
 
-It comes in three versions for where you're standing:
+Three roles, three editions each (New Grad · Working Engineer · Manager / Founder):
 
-- **New Grad** — break into the field
-- **Working Engineer** — learn the delta, fast
-- **Manager / Founder / PM** — lead and hire for it
+- **The AI Evaluation Engineer** — measure systems that don't give the same answer twice *(live)*
+- **The AI Search / RAG Engineer** — build retrieval that makes models tell the truth *(coming soon)*
+- **The AI Agent Engineer** — build agents that finish the task *(coming soon)*
 
-**→ [aiengineerdojo.com](https://aiengineerdojo.com)** · $29
+**→ [aiengineerdojo.com](https://aiengineerdojo.com)**
 
 ---
 
