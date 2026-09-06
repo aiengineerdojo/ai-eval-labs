@@ -1,6 +1,6 @@
 # AI Engineer Dojo — Free Labs
 
-[![labs](https://github.com/aiengineerdojo/ai-eval-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/aiengineerdojo/ai-eval-labs/actions/workflows/ci.yml)
+[![labs](https://github.com/kodabloomllc/ai-eval-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/kodabloomllc/ai-eval-labs/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-2f6f6b.svg)](LICENSE)
 
 Runnable labs for the **new AI-engineering roles** — Evaluation, Search / RAG, and Agents. No fluff, no slides: each lab is a small program you run, watch produce real numbers, and learn one hard truth from.
@@ -14,7 +14,7 @@ Written for engineers who already know how to code and want the *delta* — what
 ## Quickstart
 
 ```bash
-git clone https://github.com/aiengineerdojo/ai-eval-labs
+git clone https://github.com/kodabloomllc/ai-eval-labs
 cd ai-eval-labs
 python labs/01_confidence_intervals.py
 ```
