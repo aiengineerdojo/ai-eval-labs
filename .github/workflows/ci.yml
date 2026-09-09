@@ -26,3 +26,6 @@ jobs:
             echo "=== $lab ==="
             python "$lab"
           done
+
+      - name: Check lab behavior
+        run: python -m unittest discover -s tests -v

@@ -39,13 +39,13 @@ export ANTHROPIC_API_KEY=...            # optional — only for lab 05's real pa
 | [`02_eval_harness.py`](labs/02_eval_harness.py) | The four parts of every eval (dataset → task → scorer → report) in ~20 lines | ~15 min |
 | [`03_slicing.py`](labs/03_slicing.py) | How a healthy-looking average hides a broken slice — and how to surface it | ~10 min |
 | [`04_precision_recall_f1.py`](labs/04_precision_recall_f1.py) | Precision vs. recall for a safety filter — and why *which one you optimize* is set by the cost of each error, not the math | ~15 min |
-| [`05_llm_judge_position_bias.py`](labs/05_llm_judge_position_bias.py) | Build an LLM-as-judge and measure its **own** position bias by swapping answer order | ~20 min |
+| [`05_llm_judge_position_bias.py`](labs/05_llm_judge_position_bias.py) | Build an LLM-as-judge and measure order disagreement and distinguish consistency from accuracy | ~20 min |
 
 ### Search / RAG
 
 | Lab | What you'll learn | Time |
 |-----|-------------------|------|
-| [`rag_01_retrieval_recall.py`](labs/rag_01_retrieval_recall.py) | Measure recall@k and see semantic search's **exact-identifier blind spot** — then watch hybrid (dense + lexical) beat either alone | ~15 min |
+| [`rag_01_retrieval_recall.py`](labs/rag_01_retrieval_recall.py) | Measure recall@k and see semantic search's **exact-identifier blind spot** — then compare hybrid (simulated dense + lexical) with each retriever | ~15 min |
 
 ### Agents
 
@@ -62,7 +62,7 @@ Run them in order within a role, or jump to whichever failure you're fighting to
 - **Quality is measurement, not vibes.** A number without a sample size and a slice is not an answer.
 - **The dataset — and the corpus — is where credibility is won or lost.**
 - **An LLM judge is an opinion wearing a number** until you validate it — and you'll build the validation yourself.
-- **Retrieval and reliability are the real work.** Dense search is blind to exact identifiers; an agent with no stopping rule never finishes. You'll see both, in numbers.
+- **Retrieval and reliability are the real work.** Our retrieval simulation illustrates identifier misses; the agent simulation shows explicit recovery and stopping. You'll see both, in numbers.
 
 ---
 
@@ -83,3 +83,7 @@ Three roles, three editions each (New Grad · Working Engineer · Manager / Foun
 ## License
 
 MIT — see [LICENSE](LICENSE). Use the labs however you like.
+
+## Validation
+
+Run `python -m unittest discover -s tests -v` for regression checks. CI also runs every lab offline. The RAG and agent labs use deterministic simulations; their results are not benchmarks of real models.

@@ -8,7 +8,7 @@ to measure is RECALL@k: of your real questions, for how many did the
 answer-bearing passage make the top k results? A wrong answer with low recall
 is a RETRIEVAL failure — no prompt can fix a passage the model never saw.
 
-This lab also shows a *structural* blind spot of semantic ("dense") retrieval:
+This lab simulates one possible failure of semantic ("dense") retrieval:
 it matches meaning but smears exact identifiers — error codes, method names,
 SKUs. A mock dense retriever (matches only ordinary words) misses every
 identifier query. A lexical retriever (exact tokens) catches them. Fusing the
@@ -17,7 +17,7 @@ questions.
 
 Try this:
   1. Run it. Watch dense recall collapse on the 'identifier' slice.
-  2. Add a doc + an identifier query of your own and watch hybrid still win.
+  2. Add a doc + an identifier query and measure whether hybrid still wins.
   3. Notice recall@1 vs recall@3: ranking matters even when the passage is found.
 
 From the AI Search / RAG Engineer course — aiengineerdojo.com
@@ -33,6 +33,7 @@ DOCS = {
     "d4": "Rotating encryption keys: call rotate_keys monthly; old keys stay valid for twenty-four hours.",
     "d5": "Rate limits are one hundred requests per minute per token; bursts smooth over a ten second window.",
     "d6": "Webhooks deliver events over HTTPS; verify the signature header before trusting the payload.",
+    "d0": "How do I page through a long list of results? This overview links to the parameter reference.",
     "d7": "Refunds: issue a refund from the dashboard within thirty days of the original transaction.",
 }
 
@@ -56,11 +57,11 @@ QUERIES = [
 
 # Tokenizer: keep identifiers whole (vault.export, err_4021, per_page, rotate_keys).
 def tokens(s):
-    return re.findall(r"[a-z0-9][a-z0-9._]*", s.lower())
+    return re.findall(r"[a-z0-9]+(?:[._][a-z0-9]+)*", s.lower())
 
 # A "meaning word" is plain alphabetic — no dot, underscore, or digit.
 # The mock dense retriever sees only these, so exact identifiers vanish for it
-# (the same way an embedding blurs an exact string toward its neighbours).
+# This is an illustrative assumption, not a measurement of real embeddings.
 def meaning_words(s):
     return {t for t in tokens(s) if re.fullmatch(r"[a-z]+", t) and len(t) >= 3}
 
@@ -109,12 +110,12 @@ def report(name, ranker):
     print(f"  {name:8}  recall@3 {overall:.2f}   (concept {concept:.2f} · identifier {ident:.2f})   recall@1 {at1:.2f}")
 
 if __name__ == "__main__":
-    print("Retrieval quality on", len(QUERIES), "real questions, sliced by type:\n")
+    print("Retrieval quality on", len(QUERIES), "synthetic questions, sliced by type:\n")
     report("dense",  dense_rank)
     report("lexical", lexical_rank)
     report("hybrid", hybrid_rank)
-    print("\nDense matches meaning (it caught 'reverse my last order' → the refund doc")
-    print("with no shared words) but is BLIND to exact identifiers — vault.export,")
+    print("\nOur simulated dense retriever matches meaning (it caught 'reverse my last order' → the refund doc")
+    print("with no shared words) but deliberately drops exact identifiers — vault.export,")
     print("ERR_4021, rotate_keys — it never retrieves them. Lexical is the mirror image:")
     print("it nails identifiers but misses the paraphrase. They fail on DIFFERENT")
     print("questions, so hybrid (RRF of both) beats either alone. And a wrong answer on")

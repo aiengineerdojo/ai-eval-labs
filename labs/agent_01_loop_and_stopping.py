@@ -25,7 +25,7 @@ From the AI Agent Engineer course — aiengineerdojo.com
 """
 
 # Each task needs `solve_steps` good actions to reach "done". If `stall_at` is
-# set, the tool stalls (returns no progress) the first time that step is tried,
+# set, the tool stalls (returns no progress) until an explicit recovery action is taken,
 # so the agent must recognise the stall and adapt to get past it.
 TASKS = [
     {"id": "t1", "solve_steps": 3, "stall_at": None},
@@ -37,36 +37,48 @@ TASKS = [
 BUDGET = 12   # hard cap on steps per task — the safety floor, not a stopping rule
 
 
+class Environment:
+    """Both policies receive the same tool behavior and observable progress."""
+    def __init__(self, task):
+        self.task = task
+        self.progress = 0
+        self.recovered = False
+
+    @property
+    def done(self):
+        return self.progress >= self.task["solve_steps"]
+
+    def act(self, action):
+        if action not in ("advance", "recover"):
+            raise ValueError("Unknown action")
+        if not self.done:
+            stalled = self.task["stall_at"] == self.progress + 1 and not self.recovered
+            if action == "recover":
+                if stalled:
+                    self.recovered = True
+            elif not stalled:
+                self.progress += 1
+        return self.progress
+
+
 def run_naive(task):
-    """No done-check, no no-progress detection. Repeats a stalled step forever
-    (until the budget), and keeps acting even after the task is solved."""
-    progress = 0
+    env = Environment(task)
     for _ in range(BUDGET):
-        at = progress + 1
-        if task["stall_at"] == at:
-            continue          # tool stalled; naive agent just retries the SAME step, forever
-        if progress < task["solve_steps"]:
-            progress += 1
-        # No stopping rule: even once solved, it keeps looping to the budget.
-    return {"done": progress >= task["solve_steps"], "steps": BUDGET}
+        env.act("advance")
+    return {"done": env.done, "steps": BUDGET}
 
 
 def run_hardened(task):
-    """Stops at 'done'; on a repeated no-progress step, adapts (one extra step)
-    and moves on instead of spinning."""
-    progress = 0
+    env = Environment(task)
+    action = "advance"
     steps = 0
-    handled_stall = False
-    while progress < task["solve_steps"] and steps < BUDGET:
+    while not env.done and steps < BUDGET:
+        before = env.progress
+        observed = env.act(action)
         steps += 1
-        at = progress + 1
-        if task["stall_at"] == at and not handled_stall:
-            handled_stall = True          # detected no progress → adapt this step
-            continue
-        progress += 1
-        if progress >= task["solve_steps"]:
-            break                          # stopping rule: done → stop now
-    return {"done": progress >= task["solve_steps"], "steps": steps}
+        # Recovery consumes its own step; retry advance after recovering.
+        action = "recover" if action == "advance" and observed == before else "advance"
+    return {"done": env.done, "steps": steps}
 
 
 def evaluate(runner):
