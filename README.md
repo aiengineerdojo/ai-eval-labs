@@ -36,7 +36,7 @@ export ANTHROPIC_API_KEY=...            # optional — only for lab 05's real pa
 | Lab | What you'll learn | Time |
 |-----|-------------------|------|
 | [`01_confidence_intervals.py`](labs/01_confidence_intervals.py) | Why "we tried a few examples, looked great" is not an evaluation — watch a confidence interval swallow a "win" | ~10 min |
-| [`02_eval_harness.py`](labs/02_eval_harness.py) | The four parts of every eval (dataset → task → scorer → report) in ~20 lines | ~15 min |
+| [`02_eval_harness.py`](labs/02_eval_harness.py) | Evaluate a billing bot on 200 generated tickets scored against a written refund policy; find the failure pattern and its dollar cost | ~20 min |
 | [`03_slicing.py`](labs/03_slicing.py) | How a healthy-looking average hides a broken slice — and how to surface it | ~10 min |
 | [`04_precision_recall_f1.py`](labs/04_precision_recall_f1.py) | Precision vs. recall for a safety filter — and why *which one you optimize* is set by the cost of each error, not the math | ~15 min |
 | [`05_llm_judge_position_bias.py`](labs/05_llm_judge_position_bias.py) | Build an LLM-as-judge and measure order disagreement and distinguish consistency from accuracy | ~20 min |

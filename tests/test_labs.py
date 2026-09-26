@@ -18,6 +18,18 @@ class LabTests(unittest.TestCase):
         self.assertGreater(interval(0, 20)[1], 0)
         self.assertLess(interval(20, 20)[0], 1)
 
+    def test_eval_harness_finds_refund_pattern(self):
+        m = load('02_eval_harness.py')
+        rows = m['run_eval'](m['make_tickets']())
+        self.assertGreater(m['rate'](rows), 0.9)             # the average looks fine
+        monthly = [r for r in rows if r['kind'] == 'cancel_monthly']
+        self.assertLess(m['rate'](monthly), 0.6)             # the costly slice is not
+        bad = {m['pattern'](r) for r in rows if not r['ok']}
+        self.assertEqual(bad, {'cancel_monthly, used <= 14 days'})
+        # ground truth comes from the policy, e.g. 5 of 30 days used on $29
+        t = {'intent': 'refund', 'kind': 'cancel_monthly', 'plan': 'monthly', 'days_used': 5}
+        self.assertEqual(m['correct_answer'](t), '$24.17')
+
     def test_judge_labels_and_order(self):
         compare = load('05_llm_judge_position_bias.py')['robust_compare']
         for invalid in ('invalid', '', None, 'Tie'):
